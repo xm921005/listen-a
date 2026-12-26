@@ -28,7 +28,7 @@ on:
         required: false
         default: ''
       group:
-        description: 'C/D/E 组：bomb=行为轰炸 multiip=多IP edge=300首边界（空=播放班A/B）'
+        description: 'C~G 组：bomb=行为轰炸 multiip=多IP edge=300首边界 selfplay=自刷播放 profile=资料歌单违规（空=播放班A/B）'
         required: false
         default: ''
       level:
@@ -94,7 +94,7 @@ jobs:
 
   # 阶段2·C/D/E：单 job 模式班（行为轰炸/多IP/300首边界），对 1 个被测号执行
   mode:
-    if: ${{ github.event.inputs.group == 'bomb' || github.event.inputs.group == 'multiip' || github.event.inputs.group == 'edge' }}
+    if: ${{ github.event.inputs.group == 'bomb' || github.event.inputs.group == 'multiip' || github.event.inputs.group == 'edge' || github.event.inputs.group == 'selfplay' || github.event.inputs.group == 'profile' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
